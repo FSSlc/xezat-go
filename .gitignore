@@ -1,0 +1,8 @@
+/xezat
+/xezat.exe
+/dist/
+*.test
+coverage.out
+
+# xezat variable caches written next to cygport files
+*.x86_64.yml
