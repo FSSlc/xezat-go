@@ -1,0 +1,29 @@
+
+CATEGORY=""
+SUMMARY=""
+DESCRIPTION=""
+
+LICENSE=""
+LICENSE_SPDX="SPDX-License-Identifier: "
+LICENSE_URI="COPYING"
+
+
+PKG_NAMES="
+	foo
+	libfoo0
+	libfoo-devel
+"
+foo_CONTENTS="
+	usr/bin/*.exe
+	usr/share
+"
+libfoo0_CONTENTS="
+	usr/bin/*.dll
+"
+libfoo_devel_CONTENTS="
+	usr/include
+	usr/lib
+"
+foo_SUMMARY="${SUMMARY} (licensing & readmes)"
+libfoo0_SUMMARY="${SUMMARY} (runtime)"
+libfoo_devel_SUMMARY="${SUMMARY} (development)"

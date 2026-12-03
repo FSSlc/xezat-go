@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.28)
+project({{v "PN"}}
+  VERSION {{first "PV"}}
+  DESCRIPTION "{{v "SUMMARY"}}"
+  HOMEPAGE_URL "{{v "HOMEPAGE"}}")
+
+include(GNUInstallDirs)
+include(CTest)
+
+file(GLOB_RECURSE LIB_SOURCES "lib/*.c")
+add_library(sampleLib SHARED "${LIB_SOURCES}")
+set_target_properties(sampleLib PROPERTIES SOVERSION ${SOVERSION})
+
+install(TARGETS sampleLib
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+
+file(GLOB_RECURSE BIN_SOURCES "bin/*.c")
+add_executable(sampleApp "${BIN_SOURCES}")
+install(TARGETS sampleApp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+install(DIRECTORY include DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})

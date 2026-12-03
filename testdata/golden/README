@@ -1,0 +1,64 @@
+foo
+------------------------------------------
+Foo is a library for doing foo things, with a long description that wraps
+around.
+
+Runtime requirements:
+  cygwin-3.6.1-1
+  libfoo1-1.0-1
+
+Build requirements:
+(besides corresponding -devel packages)
+  binutils-2.45-1
+  cygport-0.37-1
+  gcc-core-14.4.0-1
+
+Canonical website:
+  https://example.com/foo
+
+Canonical download:
+  https://example.com/foo-1.0.tar.gz
+
+-------------------------------------------
+
+Build instructions:
+  1. unpack foo-1.0-X-src.tar.xz
+  2. if you use setup to install this src package,
+     it will be unpacked under /usr/src automatically
+        % cd /usr/src
+        % cygport ./foo-1.0-X.cygport all
+
+This will create:
+  /usr/src/foo-1.0-X-src.tar.xz
+  /usr/src/foo-1.0-X.tar.xz
+  /usr/src/libfoo1-1.0-X.tar.xz
+  /usr/src/libfoo-devel-1.0-X.tar.xz
+
+-------------------------------------------
+
+Files included in the binary package:
+
+(foo)
+  /usr/bin/foo.exe
+  /usr/share/doc/Cygwin/foo.README
+
+(libfoo1)
+  /usr/bin/cygfoo-1.dll
+
+(libfoo-devel)
+  /usr/include/foo.h
+  /usr/lib/libfoo.dll.a
+
+------------------
+
+Port Notes:
+
+----- version 1.0-1 -----
+Version bump.
+
+----- version 0.9-2 -----
+Fix a bug.
+And another.
+
+----- version 0.9-1 -----
+Initial release.

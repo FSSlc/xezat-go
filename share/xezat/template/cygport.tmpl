@@ -1,0 +1,32 @@
+{{range .TemplateVariables}}{{.Key}}="{{.Value}}"
+{{end}}
+CATEGORY="{{.Category}}"
+SUMMARY="{{.Summary}}"
+DESCRIPTION="{{.Description}}"
+
+LICENSE=""
+LICENSE_SPDX="SPDX-License-Identifier: "
+LICENSE_URI="COPYING"
+
+{{range .Cygclasses}}inherit {{.}}
+{{end}}
+{{$pkg := .PkgName}}{{$var := .PkgNameVar}}{{$lib := trimLib .PkgName}}{{$libvar := trimLib .PkgNameVar -}}
+PKG_NAMES="
+	{{$pkg}}
+	lib{{$lib}}0
+	lib{{$lib}}-devel
+"
+{{$var}}_CONTENTS="
+	usr/bin/*.exe
+	usr/share
+"
+lib{{$libvar}}0_CONTENTS="
+	usr/bin/*.dll
+"
+lib{{$libvar}}_devel_CONTENTS="
+	usr/include
+	usr/lib
+"
+{{$var}}_SUMMARY="${SUMMARY} (licensing & readmes)"
+lib{{$libvar}}0_SUMMARY="${SUMMARY} (runtime)"
+lib{{$libvar}}_devel_SUMMARY="${SUMMARY} (development)"

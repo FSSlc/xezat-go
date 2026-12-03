@@ -1,0 +1,8 @@
+The following packages have been uploaded to the Cygwin distribution:
+
+* foo-1.0-1
+* libfoo1-1.0-1
+* libfoo-devel-1.0-1
+
+Foo is a library for doing foo things, with a long description that wraps
+around.

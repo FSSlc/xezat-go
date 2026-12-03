@@ -1,0 +1,33 @@
+HOMEPAGE="https://github.com/${GITHUB_USER}/${PN}"
+GIT_URI="https://github.com/${GITHUB_USER}/${PN}.git"
+
+CATEGORY="Libs Devel"
+SUMMARY=""
+DESCRIPTION="A description"
+
+LICENSE=""
+LICENSE_SPDX="SPDX-License-Identifier: "
+LICENSE_URI="COPYING"
+
+inherit git
+inherit meson
+
+PKG_NAMES="
+	libfoo-bar.x+y
+	libfoo-bar.x+y0
+	libfoo-bar.x+y-devel
+"
+libfoo_bar_x_y_CONTENTS="
+	usr/bin/*.exe
+	usr/share
+"
+libfoo_bar_x_y0_CONTENTS="
+	usr/bin/*.dll
+"
+libfoo_bar_x_y_devel_CONTENTS="
+	usr/include
+	usr/lib
+"
+libfoo_bar_x_y_SUMMARY="${SUMMARY} (licensing & readmes)"
+libfoo_bar_x_y0_SUMMARY="${SUMMARY} (runtime)"
+libfoo_bar_x_y_devel_SUMMARY="${SUMMARY} (development)"

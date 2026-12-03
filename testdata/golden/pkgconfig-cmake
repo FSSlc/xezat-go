@@ -1,0 +1,6 @@
+set(prefix ${CMAKE_INSTALL_PREFIX})
+set(exec_prefix ${CMAKE_INSTALL_PREFIX})
+set(libdir ${CMAKE_INSTALL_PREFIX}/lib)
+set(includedir ${CMAKE_INSTALL_PREFIX}/include)
+configure_file(${CMAKE_SOURCE_DIR}/foo.pc.in ${CMAKE_BINARY_DIR}/foo.pc @ONLY)
+install(FILES ${CMAKE_BINARY_DIR}/foo.pc DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/pkgconfig)

@@ -1,0 +1,44 @@
+{{v "PN"}}
+------------------------------------------
+{{v "DESCRIPTION"}}
+Runtime requirements:
+{{range .Info.Runtimes}}  {{.}}
+{{end}}
+Build requirements:
+(besides corresponding -devel packages)
+{{range .Info.Developments}}  {{.}}
+{{end}}
+Canonical website:
+  {{v "HOMEPAGE"}}
+
+Canonical download:
+  {{at .Info.SrcURI 0}}
+
+-------------------------------------------
+
+Build instructions:
+  1. unpack {{v "P"}}-X-src.tar.xz
+  2. if you use setup to install this src package,
+     it will be unpacked under /usr/src automatically
+        % cd /usr/src
+        % cygport ./{{v "P"}}-X.cygport all
+
+This will create:
+  /usr/src/{{v "P"}}-X-src.tar.xz
+{{range list "pkg_name"}}  /usr/src/{{.}}-{{replace1 (v "PVR") (printf "-%s" (v "PR")) ""}}-X.tar.xz
+{{end}}
+-------------------------------------------
+
+Files included in the binary package:
+
+{{range $pkg := list "pkg_name"}}({{$pkg}})
+{{range index $.Info.Files $pkg}}  {{.}}
+{{end}}
+{{end}}------------------
+
+Port Notes:
+
+{{range .Info.Changelog.Entries}}----- version {{.Version}} -----
+{{.Log}}
+
+{{end}}
